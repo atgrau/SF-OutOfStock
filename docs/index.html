@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Out of Stock · Starfield mod</title>
+<meta name="description" content="Vendors rarely stock resources, and trade them at twice the price. Three modes: Normal, Scarce and None. In English, Spanish, French, German and Italian.">
+<meta property="og:title" content="Out of Stock · Starfield mod">
+<meta property="og:description" content="Vendors rarely stock resources, and trade them at twice the price. Three modes: Normal, Scarce and None. In English, Spanish, French, German and Italian.">
+<meta property="og:image" content="https://atgrau.github.io/SF-OutOfStock/img/thumbnail.jpg">
+<style>
+:root{
+  --bg:#05080d; --panel:#0b1119; --line:#1b2633; --text:#e6e9ec; --muted:#8e9ba8;
+  --red:#f0a020; --green:#3f9a49;
+  --font:"Bahnschrift","DIN Alternate","Barlow","Segoe UI",system-ui,sans-serif;
+  --mono:"Cascadia Mono","Consolas",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.6}
+a{color:#ffb94a;text-decoration:none}
+a:hover{text-decoration:underline}
+code{overflow-wrap:anywhere;font-family:var(--mono);font-size:.88em;background:#111a24;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+
+nav{position:sticky;top:0;z-index:10;background:rgba(5,8,13,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1100px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:28px}
+nav .brand{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:15px;color:var(--text);margin-right:auto}
+nav .brand span{color:var(--red)}
+nav a.l{color:var(--muted);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+nav a.l:hover{color:var(--text);text-decoration:none}
+.langs{display:flex;gap:2px;border:1px solid var(--line);border-radius:4px;padding:2px}
+.langs button{background:none;border:0;color:var(--muted);font:600 12px var(--font);letter-spacing:.08em;padding:4px 7px;border-radius:3px;cursor:pointer}
+.langs button:hover{color:var(--text)}
+.langs button[aria-pressed="true"]{background:var(--red);color:#1a1203}
+
+header.hero{max-width:1100px;margin:0 auto;padding:28px 24px 8px}
+header.hero img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+.lead{max-width:780px;margin:28px auto 0;text-align:center}
+.lead p.big{font-size:22px;line-height:1.45;margin:0 0 14px}
+.lead p.lore{color:var(--muted);font-style:italic;margin:0}
+.cta{display:flex;gap:14px;justify-content:center;margin:26px 0 8px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 22px;border-radius:4px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px}
+.btn.primary{background:var(--red);color:#1a1203}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}
+.btn:hover{text-decoration:none;filter:brightness(1.12)}
+
+section{max-width:1100px;margin:0 auto;padding:56px 24px 8px}
+h2{font-size:15px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin:0 0 6px}
+h3{font-size:28px;line-height:1.2;margin:0 0 22px;font-weight:600}
+h4{font-size:18px;margin:0 0 8px;font-weight:600;letter-spacing:.02em}
+p{margin:0 0 14px}
+.muted{color:var(--muted)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--red);border-radius:6px;padding:20px 22px}
+.card p{margin:0;color:#c9d0d6}
+
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden;font-size:16px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500;background:#0e1620}
+tr:last-child td{border-bottom:0}
+td.free{color:var(--green)} td.paid{color:#e8b04a} td.block{color:var(--red)}
+.tablewrap{overflow-x:auto}
+.note{font-size:15px;color:var(--muted);margin-top:12px}
+
+@media (max-width:820px){nav a.l{display:none}}
+
+.tech{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.tech{grid-template-columns:1fr}}
+.tech .card{border-top-color:#2f6fa8}
+.tech ul{margin:0;padding-left:18px;color:#c9d0d6}
+.tech li{margin-bottom:6px}
+ol.steps{margin:0;padding-left:20px;color:#c9d0d6}
+ol.steps li{margin-bottom:8px}
+.stats{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 26px}
+.stat{flex:1 1 160px;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 18px}
+.stat b{display:block;font-size:26px;font-weight:600}
+.stat span{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+footer{max-width:1100px;margin:64px auto 0;padding:24px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="brand" href="#">Out of <span>Stock</span></a>
+  <a class="l" href="#gameplay" data-i18n="gameplay">Gameplay</a>
+  <a class="l" href="#prices" data-i18n="prices">Prices</a>
+  <a class="l" href="#tech" data-i18n="tech">Technical</a>
+  <a class="l" href="https://github.com/atgrau/SF-OutOfStock">GitHub</a>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="es">ES</button>
+    <button type="button" data-lang="fr">FR</button>
+    <button type="button" data-lang="de">DE</button>
+    <button type="button" data-lang="it">IT</button>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <img id="poster" src="img/title_en.jpg" width="1536" height="674" alt="Out of Stock 1.0: few resources at vendors, twice the price, three modes.">
+  <div class="lead"><p class="big" data-i18n="big">Vendors rarely stock resources, and trade them at twice the price. Explore, mine and build outposts to get what you need. In English, Spanish, French, German and Italian.</p></div>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/atgrau/SF-OutOfStock/releases/latest" data-i18n="dl">Download 1.0</a>
+    <a class="btn ghost" href="https://github.com/atgrau/SF-OutOfStock" data-i18n="gh">Source on GitHub</a>
+  </div>
+</header>
+
+<section id="gameplay">
+  <h2 data-i18n="gameplay">Gameplay</h2>
+  <h3 data-i18n="t1">Three modes</h3>
+  <div class="tablewrap"><table>
+    <tr><th data-i18n="mode">Mode</th><th data-i18n="stock">Resources in stock</th><th data-i18n="xp">XP bonus</th></tr>
+    <tr><td><span data-i18n="n.0">Normal</span></td><td class="free" data-i18n="d.0">As in the base game</td><td>0%</td></tr>
+    <tr><td><span data-i18n="n.1">Scarce</span> <span class="muted" data-i18n="def">(default)</span></td><td class="paid" data-i18n="d.1">Few, and only a few units of each</td><td>+1%</td></tr>
+    <tr><td><span data-i18n="n.2">None</span></td><td class="block" data-i18n="d.2">None</td><td>+2%</td></tr>
+  </table></div>
+  <p class="note" data-i18n="note1">Set in Gameplay Options > Out of Stock > Vendor Resources. Vendors change their stock the next time they restock: 48 hours UT, as in the base game. On a planet, its own minerals, gases and liquids are more common in Scarce mode, above all in settlements and outposts.</p>
+
+  <div style="height:34px"></div>
+  <h3 data-i18n="t2">Chance of each resource to be in stock in Scarce mode</h3>
+  <div class="tablewrap"><table>
+    <tr><th data-i18n="rar">Rarity</th><th data-i18n="ch">Chance</th></tr>
+    <tr><td data-i18n="r.0">Common</td><td>48%</td></tr>
+    <tr><td data-i18n="r.1">Uncommon</td><td>25%</td></tr>
+    <tr><td data-i18n="r.2">Rare</td><td>12%</td></tr>
+    <tr><td data-i18n="r.3">Exotic</td><td>5%</td></tr>
+    <tr><td data-i18n="r.4">Unique</td><td>2%</td></tr>
+  </table></div>
+</section>
+
+<section id="prices">
+  <h2 data-i18n="prices">Prices</h2>
+  <h3 data-i18n="t3">Twice the price, both ways</h3>
+  <div class="cards">
+    <div class="card"><h4 data-i18n="c.0.0">You buy</h4><p data-i18n="c.0.1">Raw resources and manufactured components cost twice as much.</p></div>
+    <div class="card"><h4 data-i18n="c.1.0">You sell</h4><p data-i18n="c.1.1">Vendors pay twice as much for yours, so mining and outposts pay off.</p></div>
+    <div class="card"><h4 data-i18n="c.2.0">Everything else</h4><p data-i18n="c.2.1">World loot is not changed, nor the stock and prices of food, ammo, weapons and every other item.</p></div>
+  </div>
+  <p class="note" data-i18n="note2">Prices are the same in the three modes. Shattered Space vendors are covered. Vendors added by Creations are covered when they use the stock lists of the base game.</p>
+</section>
+
+<section id="tech">
+  <h2 data-i18n="tech">Technical</h2>
+  <h3 data-i18n="t4">How it is built</h3>
+  <div class="stats">
+    <div class="stat"><b>1035</b><span data-i18n="st.0">stock lists</span></div>
+    <div class="stat"><b>375</b><span data-i18n="st.1">repriced items</span></div>
+    <div class="stat"><b>5</b><span data-i18n="st.2">languages</span></div>
+    <div class="stat"><b>0</b><span data-i18n="st.3">script extenders</span></div>
+  </div>
+  <div class="tech">
+    <div class="card"><h4 data-i18n="k.0.0">Stock</h4><p data-i18n="k.0.1">Each limited entry of the vendor lists (<code>LVLI</code>) becomes two sublists, vanilla and scarce. Globals open one of them, or none. Loot lists shared with the rest of the game are not changed.</p></div>
+    <div class="card"><h4 data-i18n="k.1.0">Prices</h4><p data-i18n="k.1.1">They come from the base value of each item (<code>MISC</code>), which drives both what vendors charge and what they pay.</p></div>
+    <div class="card"><h4 data-i18n="k.2.0">Names</h4><p data-i18n="k.2.1">The names of the changed items are copied from the game's string tables in its 9 languages, so they stay translated.</p></div>
+    <div class="card"><h4 data-i18n="k.3.0">Generated plugin</h4><p data-i18n="k.3.1">A Node.js tool writes the Small Master from <code>Starfield.esm</code> and one settings file, with no manual Creation Kit work. One Papyrus script applies the option.</p></div>
+  </div>
+</section>
+
+<footer>
+  <span data-i18n="foot">Out of Stock 1.0 · A mod for Starfield by Albert Grau</span>
+  <span><a href="https://github.com/atgrau/SF-OutOfStock">GitHub</a></span>
+</footer>
+
+<script>
+const I18N = {
+ "en": {
+  "title": "Out of Stock · Starfield mod",
+  "desc": "Vendors rarely stock resources, and trade them at twice the price. Three modes: Normal, Scarce and None. In English, Spanish, French, German and Italian.",
+  "gameplay": "Gameplay",
+  "prices": "Prices",
+  "tech": "Technical",
+  "alt": "Out of Stock 1.0: few resources at vendors, twice the price, three modes.",
+  "big": "Vendors rarely stock resources, and trade them at twice the price. Explore, mine and build outposts to get what you need. In English, Spanish, French, German and Italian.",
+  "dl": "Download 1.0",
+  "gh": "Source on GitHub",
+  "t1": "Three modes",
+  "mode": "Mode",
+  "stock": "Resources in stock",
+  "xp": "XP bonus",
+  "def": "(default)",
+  "n.0": "Normal",
+  "n.1": "Scarce",
+  "n.2": "None",
+  "d.0": "As in the base game",
+  "d.1": "Few, and only a few units of each",
+  "d.2": "None",
+  "note1": "Set in Gameplay Options > Out of Stock > Vendor Resources. Vendors change their stock the next time they restock: 48 hours UT, as in the base game. On a planet, its own minerals, gases and liquids are more common in Scarce mode, above all in settlements and outposts.",
+  "t2": "Chance of each resource to be in stock in Scarce mode",
+  "rar": "Rarity",
+  "ch": "Chance",
+  "r.0": "Common",
+  "r.1": "Uncommon",
+  "r.2": "Rare",
+  "r.3": "Exotic",
+  "r.4": "Unique",
+  "t3": "Twice the price, both ways",
+  "c.0.0": "You buy",
+  "c.0.1": "Raw resources and manufactured components cost twice as much.",
+  "c.1.0": "You sell",
+  "c.1.1": "Vendors pay twice as much for yours, so mining and outposts pay off.",
+  "c.2.0": "Everything else",
+  "c.2.1": "World loot is not changed, nor the stock and prices of food, ammo, weapons and every other item.",
+  "note2": "Prices are the same in the three modes. Shattered Space vendors are covered. Vendors added by Creations are covered when they use the stock lists of the base game.",
+  "t4": "How it is built",
+  "st.0": "stock lists",
+  "st.1": "repriced items",
+  "st.2": "languages",
+  "st.3": "script extenders",
+  "k.0.0": "Stock",
+  "k.0.1": "Each limited entry of the vendor lists (<code>LVLI</code>) becomes two sublists, vanilla and scarce. Globals open one of them, or none. Loot lists shared with the rest of the game are not changed.",
+  "k.1.0": "Prices",
+  "k.1.1": "They come from the base value of each item (<code>MISC</code>), which drives both what vendors charge and what they pay.",
+  "k.2.0": "Names",
+  "k.2.1": "The names of the changed items are copied from the game's string tables in its 9 languages, so they stay translated.",
+  "k.3.0": "Generated plugin",
+  "k.3.1": "A Node.js tool writes the Small Master from <code>Starfield.esm</code> and one settings file, with no manual Creation Kit work. One Papyrus script applies the option.",
+  "foot": "Out of Stock 1.0 · A mod for Starfield by Albert Grau"
+ },
+ "es": {
+  "title": "Out of Stock · Mod de Starfield",
+  "desc": "Los vendedores casi no tienen recursos, y los compran y venden al doble de su precio. Tres modos: Normal, Escasos y Ninguno. En español, inglés, francés, alemán e italiano.",
+  "gameplay": "Jugabilidad",
+  "prices": "Precios",
+  "tech": "Técnico",
+  "alt": "Out of Stock 1.0: pocos recursos en las tiendas, el doble de precio, tres modos.",
+  "big": "Los vendedores casi no tienen recursos, y los compran y venden al doble de su precio. Explora, extrae y construye puestos para conseguir lo que necesitas. En español, inglés, francés, alemán e italiano.",
+  "dl": "Descargar 1.0",
+  "gh": "Código en GitHub",
+  "t1": "Tres modos",
+  "mode": "Modo",
+  "stock": "Recursos a la venta",
+  "xp": "Bonus de PE",
+  "def": "(por defecto)",
+  "n.0": "Normal",
+  "n.1": "Escasos",
+  "n.2": "Ninguno",
+  "d.0": "Como en el juego base",
+  "d.1": "Pocos, y solo unas pocas unidades de cada uno",
+  "d.2": "Ninguno",
+  "note1": "Se configura en Opciones de juego > Out of Stock > Recursos de vendedores. Los vendedores cambian sus existencias la próxima vez que reponen: 48 horas UT, como en el juego base. En un planeta, sus propios minerales, gases y líquidos son más habituales en modo Escasos, sobre todo en asentamientos y puestos.",
+  "t2": "Probabilidad de que cada recurso esté a la venta en modo Escasos",
+  "rar": "Rareza",
+  "ch": "Probabilidad",
+  "r.0": "Común",
+  "r.1": "Poco común",
+  "r.2": "Raro",
+  "r.3": "Exótico",
+  "r.4": "Único",
+  "t3": "El doble de precio, al comprar y al vender",
+  "c.0.0": "Compras",
+  "c.0.1": "Los recursos en bruto y los componentes fabricados cuestan el doble.",
+  "c.1.0": "Vendes",
+  "c.1.1": "Los vendedores pagan el doble por los tuyos: extraer y tener puestos sale a cuenta.",
+  "c.2.0": "Todo lo demás",
+  "c.2.1": "No cambia el botín del mundo, ni las existencias y precios de comida, munición, armas y demás objetos.",
+  "note2": "Los precios son los mismos en los tres modos. Incluye a los vendedores de Shattered Space. Los que añaden las Creations se incluyen si usan las listas de existencias del juego base.",
+  "t4": "Cómo está hecho",
+  "st.0": "listas de existencias",
+  "st.1": "objetos con precio nuevo",
+  "st.2": "idiomas",
+  "st.3": "extensores de scripts",
+  "k.0.0": "Existencias",
+  "k.0.1": "Cada entrada limitada de las listas de vendedores (<code>LVLI</code>) se convierte en dos sublistas, original y escasa. Unas variables globales abren una de ellas, o ninguna. Las listas de botín compartidas con el resto del juego no se tocan.",
+  "k.1.0": "Precios",
+  "k.1.1": "Salen del valor base de cada objeto (<code>MISC</code>), que determina lo que cobran y lo que pagan los vendedores.",
+  "k.2.0": "Nombres",
+  "k.2.1": "Los nombres de los objetos modificados se copian de las tablas de textos del juego en sus 9 idiomas, así que siguen traducidos.",
+  "k.3.0": "Plugin generado",
+  "k.3.1": "Una herramienta en Node.js escribe el Small Master a partir de <code>Starfield.esm</code> y un archivo de ajustes, sin trabajo manual en el Creation Kit. Un script de Papyrus aplica la opción.",
+  "foot": "Out of Stock 1.0 · Un mod para Starfield de Albert Grau"
+ },
+ "fr": {
+  "title": "Out of Stock · Mod pour Starfield",
+  "desc": "Les vendeurs n'ont presque plus de ressources, et les échangent au double du prix. Trois modes : Normal, Rares et Aucune. En français, anglais, espagnol, allemand et italien.",
+  "gameplay": "Gameplay",
+  "prices": "Prix",
+  "tech": "Technique",
+  "alt": "Out of Stock 1.0 : peu de ressources chez les vendeurs, prix doublé, trois modes.",
+  "big": "Les vendeurs n'ont presque plus de ressources, et les échangent au double du prix. Explorez, extrayez et bâtissez des avant-postes pour trouver ce qu'il vous faut. En français, anglais, espagnol, allemand et italien.",
+  "dl": "Télécharger 1.0",
+  "gh": "Code sur GitHub",
+  "t1": "Trois modes",
+  "mode": "Mode",
+  "stock": "Ressources en stock",
+  "xp": "Bonus d'XP",
+  "def": "(par défaut)",
+  "n.0": "Normal",
+  "n.1": "Rares",
+  "n.2": "Aucune",
+  "d.0": "Comme dans le jeu de base",
+  "d.1": "Peu, et seulement quelques unités de chacune",
+  "d.2": "Aucune",
+  "note1": "Réglage dans les options de jeu, sous Out of Stock. Les vendeurs changent de stock à leur prochain réapprovisionnement : 48 heures TU, comme dans le jeu de base. Sur une planète, ses propres minéraux, gaz et liquides sont plus courants en mode Rares, surtout dans les colonies et les avant-postes.",
+  "t2": "Probabilité que chaque ressource soit en stock en mode Rares",
+  "rar": "Rareté",
+  "ch": "Probabilité",
+  "r.0": "Commune",
+  "r.1": "Peu commune",
+  "r.2": "Rare",
+  "r.3": "Exotique",
+  "r.4": "Unique",
+  "t3": "Prix doublé, à l'achat comme à la vente",
+  "c.0.0": "Vous achetez",
+  "c.0.1": "Les ressources brutes et les composants manufacturés coûtent deux fois plus cher.",
+  "c.1.0": "Vous vendez",
+  "c.1.1": "Les vendeurs paient les vôtres deux fois plus : l'extraction et les avant-postes deviennent rentables.",
+  "c.2.0": "Tout le reste",
+  "c.2.1": "Le butin du monde ne change pas, ni le stock et les prix de la nourriture, des munitions, des armes et des autres objets.",
+  "note2": "Les prix sont identiques dans les trois modes. Les vendeurs de Shattered Space sont inclus. Ceux ajoutés par les Creations le sont s'ils utilisent les listes de stock du jeu de base.",
+  "t4": "Comment c'est fait",
+  "st.0": "listes de stock",
+  "st.1": "objets au prix modifié",
+  "st.2": "langues",
+  "st.3": "extenseurs de script",
+  "k.0.0": "Stock",
+  "k.0.1": "Chaque entrée limitée des listes de vendeurs (<code>LVLI</code>) devient deux sous-listes, d'origine et réduite. Des variables globales ouvrent l'une d'elles, ou aucune. Les listes de butin partagées avec le reste du jeu ne changent pas.",
+  "k.1.0": "Prix",
+  "k.1.1": "Ils viennent de la valeur de base de chaque objet (<code>MISC</code>), qui fixe ce que les vendeurs demandent et ce qu'ils paient.",
+  "k.2.0": "Noms",
+  "k.2.1": "Les noms des objets modifiés sont copiés des tables de textes du jeu dans ses 9 langues : ils restent traduits.",
+  "k.3.0": "Plugin généré",
+  "k.3.1": "Un outil Node.js écrit le Small Master à partir de <code>Starfield.esm</code> et d'un fichier de réglages, sans travail manuel dans le Creation Kit. Un script Papyrus applique l'option.",
+  "foot": "Out of Stock 1.0 · Un mod pour Starfield par Albert Grau"
+ },
+ "de": {
+  "title": "Out of Stock · Starfield-Mod",
+  "desc": "Händler führen kaum noch Ressourcen und handeln sie zum doppelten Preis. Drei Modi: Normal, Knapp und Keine. Auf Deutsch, Englisch, Spanisch, Französisch und Italienisch.",
+  "gameplay": "Gameplay",
+  "prices": "Preise",
+  "tech": "Technik",
+  "alt": "Out of Stock 1.0: wenige Ressourcen bei Händlern, doppelter Preis, drei Modi.",
+  "big": "Händler führen kaum noch Ressourcen und handeln sie zum doppelten Preis. Erkunde, baue ab und errichte Außenposten, um zu bekommen, was du brauchst. Auf Deutsch, Englisch, Spanisch, Französisch und Italienisch.",
+  "dl": "1.0 herunterladen",
+  "gh": "Quellcode auf GitHub",
+  "t1": "Drei Modi",
+  "mode": "Modus",
+  "stock": "Ressourcen im Bestand",
+  "xp": "EP-Bonus",
+  "def": "(Standard)",
+  "n.0": "Normal",
+  "n.1": "Knapp",
+  "n.2": "Keine",
+  "d.0": "Wie im Grundspiel",
+  "d.1": "Wenige, und nur wenige Einheiten von jeder",
+  "d.2": "Keine",
+  "note1": "Einstellbar in den Gameplay-Optionen unter Out of Stock. Händler ändern ihren Bestand beim nächsten Auffüllen: 48 Stunden UT, wie im Grundspiel. Auf einem Planeten sind dessen eigene Mineralien, Gase und Flüssigkeiten im Modus Knapp häufiger, vor allem in Siedlungen und Außenposten.",
+  "t2": "Chance, dass eine Ressource im Modus Knapp vorrätig ist",
+  "rar": "Seltenheit",
+  "ch": "Chance",
+  "r.0": "Gewöhnlich",
+  "r.1": "Ungewöhnlich",
+  "r.2": "Selten",
+  "r.3": "Exotisch",
+  "r.4": "Einzigartig",
+  "t3": "Doppelter Preis, beim Kauf und Verkauf",
+  "c.0.0": "Du kaufst",
+  "c.0.1": "Rohstoffe und hergestellte Komponenten kosten das Doppelte.",
+  "c.1.0": "Du verkaufst",
+  "c.1.1": "Händler zahlen das Doppelte für deine: Abbau und Außenposten lohnen sich.",
+  "c.2.0": "Alles andere",
+  "c.2.1": "Beute in der Welt bleibt gleich, ebenso Bestand und Preise von Nahrung, Munition, Waffen und allen anderen Gegenständen.",
+  "note2": "Die Preise sind in allen drei Modi gleich. Händler aus Shattered Space sind abgedeckt. Händler aus Creations sind es, wenn sie die Bestandslisten des Grundspiels nutzen.",
+  "t4": "So ist es gebaut",
+  "st.0": "Bestandslisten",
+  "st.1": "Gegenstände mit neuem Preis",
+  "st.2": "Sprachen",
+  "st.3": "Script-Extender",
+  "k.0.0": "Bestand",
+  "k.0.1": "Jeder begrenzte Eintrag der Händlerlisten (<code>LVLI</code>) wird zu zwei Unterlisten, original und knapp. Globale Variablen öffnen eine davon oder keine. Beutelisten, die der Rest des Spiels nutzt, bleiben unverändert.",
+  "k.1.0": "Preise",
+  "k.1.1": "Sie ergeben sich aus dem Grundwert jedes Gegenstands (<code>MISC</code>), der bestimmt, was Händler verlangen und zahlen.",
+  "k.2.0": "Namen",
+  "k.2.1": "Die Namen der geänderten Gegenstände stammen aus den Texttabellen des Spiels in allen 9 Sprachen und bleiben übersetzt.",
+  "k.3.0": "Generiertes Plugin",
+  "k.3.1": "Ein Node.js-Werkzeug schreibt den Small Master aus <code>Starfield.esm</code> und einer Einstellungsdatei, ohne Handarbeit im Creation Kit. Ein Papyrus-Skript wendet die Option an.",
+  "foot": "Out of Stock 1.0 · Eine Mod für Starfield von Albert Grau"
+ },
+ "it": {
+  "title": "Out of Stock · Mod per Starfield",
+  "desc": "I venditori hanno pochissime risorse, e le scambiano al doppio del prezzo. Tre modalità: Normale, Scarse e Nessuna. In italiano, inglese, spagnolo, francese e tedesco.",
+  "gameplay": "Gameplay",
+  "prices": "Prezzi",
+  "tech": "Tecnica",
+  "alt": "Out of Stock 1.0: poche risorse dai venditori, prezzo doppio, tre modalità.",
+  "big": "I venditori hanno pochissime risorse, e le scambiano al doppio del prezzo. Esplora, estrai e costruisci avamposti per ottenere ciò che ti serve. In italiano, inglese, spagnolo, francese e tedesco.",
+  "dl": "Scarica 1.0",
+  "gh": "Codice su GitHub",
+  "t1": "Tre modalità",
+  "mode": "Modalità",
+  "stock": "Risorse in vendita",
+  "xp": "Bonus PE",
+  "def": "(predefinita)",
+  "n.0": "Normale",
+  "n.1": "Scarse",
+  "n.2": "Nessuna",
+  "d.0": "Come nel gioco base",
+  "d.1": "Poche, e solo poche unità di ciascuna",
+  "d.2": "Nessuna",
+  "note1": "Si imposta nelle opzioni di gioco, sotto Out of Stock. I venditori cambiano le scorte al prossimo rifornimento: 48 ore UT, come nel gioco base. Su un pianeta, i suoi minerali, gas e liquidi sono più comuni in modalità Scarse, soprattutto negli insediamenti e negli avamposti.",
+  "t2": "Probabilità che ogni risorsa sia in vendita in modalità Scarse",
+  "rar": "Rarità",
+  "ch": "Probabilità",
+  "r.0": "Comune",
+  "r.1": "Non comune",
+  "r.2": "Rara",
+  "r.3": "Esotica",
+  "r.4": "Unica",
+  "t3": "Prezzo doppio, in acquisto e in vendita",
+  "c.0.0": "Compri",
+  "c.0.1": "Le risorse grezze e i componenti fabbricati costano il doppio.",
+  "c.1.0": "Vendi",
+  "c.1.1": "I venditori pagano il doppio le tue: estrarre e costruire avamposti conviene.",
+  "c.2.0": "Tutto il resto",
+  "c.2.1": "Il bottino nel mondo non cambia, né le scorte e i prezzi di cibo, munizioni, armi e altri oggetti.",
+  "note2": "I prezzi sono gli stessi nelle tre modalità. I venditori di Shattered Space sono inclusi. Quelli aggiunti dalle Creations lo sono se usano le liste di scorte del gioco base.",
+  "t4": "Come è fatto",
+  "st.0": "liste di scorte",
+  "st.1": "oggetti con nuovo prezzo",
+  "st.2": "lingue",
+  "st.3": "script extender",
+  "k.0.0": "Scorte",
+  "k.0.1": "Ogni voce limitata delle liste dei venditori (<code>LVLI</code>) diventa due sottoliste, originale e scarsa. Alcune variabili globali ne aprono una, o nessuna. Le liste di bottino condivise con il resto del gioco non cambiano.",
+  "k.1.0": "Prezzi",
+  "k.1.1": "Derivano dal valore base di ogni oggetto (<code>MISC</code>), che determina quanto chiedono e quanto pagano i venditori.",
+  "k.2.0": "Nomi",
+  "k.2.1": "I nomi degli oggetti modificati sono copiati dalle tabelle di testo del gioco nelle sue 9 lingue, quindi restano tradotti.",
+  "k.3.0": "Plugin generato",
+  "k.3.1": "Uno strumento Node.js scrive lo Small Master da <code>Starfield.esm</code> e da un file di impostazioni, senza lavoro manuale nel Creation Kit. Uno script Papyrus applica l'opzione.",
+  "foot": "Out of Stock 1.0 · Una mod per Starfield di Albert Grau"
+ }
+};
+function setLang(lang) {
+  const t = I18N[lang];
+  document.documentElement.lang = lang;
+  document.title = t.title;
+  document.querySelector('meta[name="description"]').content = t.desc;
+  document.querySelectorAll('[data-i18n]').forEach(e => { e.innerHTML = t[e.dataset.i18n]; });
+  const poster = document.getElementById('poster');
+  poster.src = 'img/title_' + lang + '.jpg';
+  poster.alt = t.alt;
+  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+}
+let saved = new URLSearchParams(location.search).get('lang');
+try { saved = saved || localStorage.getItem('lang'); } catch (e) {}
+const wanted = [saved, ...(navigator.languages || [])].filter(Boolean).map(l => l.slice(0, 2).toLowerCase());
+setLang(wanted.find(l => I18N[l]) || 'en');
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
+  setLang(b.dataset.lang);
+  try { localStorage.setItem('lang', b.dataset.lang); } catch (e) {}
+}));
+</script>
+</body>
+</html>

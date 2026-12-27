@@ -1,0 +1,33 @@
+{
+  "defaultMode": 1,
+  "xpBonus": [0, 1, 2],
+  "chanceNone": { "common": 52, "uncommon": 75, "rare": 88, "exotic": 95, "unique": 98, "mixed": 78 },
+  "quantityMult": 0.2,
+  "local": {
+    "farChanceNone": 65,
+    "shops": {
+      "settlement": {
+        "lists": [
+          "LL_OE_Default_Vendor_Standard", "LLC_Vendor_Any_LIST",
+          "SQ_Group_LL_Vendor_General", "SQ_Group_LL_Vendor_Merchant", "SQ_Group_LL_Vendor_Colonist",
+          "SQ_Group_LL_Vendor_Scientist", "SQ_Group_LL_Vendor_Miner", "SQ_Group_LL_Vendor_Worker"
+        ],
+        "farLists": ["LL_Vendor_Crafting_Inorg_Standard"],
+        "chanceNone": { "common": 10, "uncommon": 30, "rare": 55, "exotic": 75 },
+        "quantity": { "common": [4, 4], "uncommon": [3, 2], "rare": [2, 1], "exotic": [1, 1] }
+      },
+      "city": {
+        "lists": [
+          "LLC_Vendor_City_NA_JemisonMercantileContainer", "LLC_Vendor_City_NA_UCDistributionContainer",
+          "LLC_Vendor_City_AC_AlejandraKaneContainer", "LLC_Vendor_City_CY_JaneContainer01", "LLC_Vendor_City_CY_JaneContainer02",
+          "LLC_Vendor_City_Neon_SaburoOkadigboContainer", "LLC_Vendor_City_Neon_DietrichSieghartContainer",
+          "LLC_Vendor_City_GG_ClintsContainer", "LLC_Vendor_PD_GeneralGoodsContainer01", "LLC_Vendor_NH_JaeContainer"
+        ],
+        "chanceNone": { "common": 35, "uncommon": 55, "rare": 75, "exotic": 88 },
+        "quantity": { "common": [3, 3], "uncommon": [2, 2], "rare": [1, 1], "exotic": [1, 1] }
+      }
+    }
+  },
+  "priceMult": 2,
+  "restockDays": 2
+}

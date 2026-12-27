@@ -1,0 +1,8 @@
+# English<TAB>translation. One line per text; Build.cmd fails if one is missing.
+# Line breaks are written as [CRLF].
+Out of Stock	Out of Stock
+Vendor Resources	Ressources des marchands
+Normal	Normal
+Scarce	Rares
+None	Aucune
+Decide whether vendors sell resources and manufactured components.[CRLF][CRLF]Normal: stock of the base game, at the higher prices.[CRLF][CRLF]Scarce: few resources in stock, and only a few units of each. On a planet, its own minerals, gases and liquids are more common.[CRLF][CRLF]None: vendors sell no resources.[CRLF][CRLF]In every mode, resources cost much more and vendors pay much more for yours.[CRLF][CRLF]Vendors change their stock the next time they restock.	Choisissez si les marchands vendent des ressources et des composants manufacturés.[CRLF][CRLF]Normal : stock du jeu de base, à des prix plus élevés.[CRLF][CRLF]Rares : peu de ressources en stock, et seulement quelques unités de chacune. Sur une planète, ses propres minéraux, gaz et liquides sont plus courants.[CRLF][CRLF]Aucune : les marchands ne vendent pas de ressources.[CRLF][CRLF]Dans tous les modes, les ressources coûtent bien plus cher et les marchands paient bien plus pour les vôtres.[CRLF][CRLF]Les marchands changent leur stock à leur prochain réapprovisionnement.

@@ -1,0 +1,12 @@
+# Generated plugin, string tables and BA2
+output/
+
+# Base game script sources (Bethesda): unzipped by src/Compile.cmd
+src/Base/
+
+# Notes for the mod page
+release/*/nexus/
+
+# OS
+Thumbs.db
+desktop.ini
