@@ -1,0 +1,29 @@
+Si lo necesitas, sal a buscarlo.
+
+Los vendedores rara vez tienen recursos, y los compran y venden al doble de precio. Explora, extrae y construye puestos para conseguir lo que necesitas.
+
+«Recursos» son los recursos en bruto y los componentes fabricados. No cambia el botín del mundo, ni las existencias y precios de comida, munición, armas y demás objetos.
+
+MODOS (Opciones de juego > Out of Stock > Recursos de vendedores)
+• Normal (0 % PE): existencias de recursos como en el juego base, a precios más altos.
+• Escasos (+1 % PE, por defecto): pocos recursos a la venta, y solo unas pocas unidades de cada uno.
+• Ninguno (+2 % PE): los vendedores no venden recursos.
+
+PRECIOS
+En todos los modos, los recursos cuestan el doble y los vendedores pagan el doble por los tuyos. El encargo de suministros de la clínica también paga el doble, porque depende del valor de lo que pide.
+
+RECURSOS LOCALES
+En modo Escasos, importa dónde compras. En un planeta, los vendedores tienen más a menudo sus propios minerales, gases y líquidos, sobre todo en asentamientos y puestos. No afecta a la Autoridad Comercial, las naves ni las estaciones.
+
+PROBABILIDAD DE QUE CADA RECURSO ESTÉ A LA VENTA (modo Escasos)
+Común 48 %, poco común 25 %, raro 12 %, exótico 5 %, único 2 %.
+
+CONVIENE SABER
+• Los vendedores cambian sus existencias la próxima vez que reponen (48 horas UT, como en el juego base). Los comerciantes de asentamientos que ya has visitado conservan lo que tenían.
+• Los «Tejidos degenerados a nivel cuántico», que no se pueden producir, siguen a la venta en los cazadores de los asentamientos en todos los modos.
+• Español, inglés, francés, alemán e italiano. Los nombres de los objetos siguen en el idioma de tu juego.
+
+COMPATIBILIDAD
+Cárgala después de otras Creations que cambien las existencias de los vendedores. Si dos cambian el mismo recurso o la misma lista, gana la última en cargarse. Incluye a los vendedores de Shattered Space.
+
+Desinstalar: quita la Creation. Los vendedores vuelven a la normalidad la próxima vez que reponen.

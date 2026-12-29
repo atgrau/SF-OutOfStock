@@ -1,0 +1,29 @@
+If you need it, go and find it.
+
+Vendors rarely stock resources, and trade them at twice the price. Explore, mine and build outposts to get what you need.
+
+"Resources" are raw resources and manufactured components. World loot is not changed, nor the stock and prices of food, ammo, weapons and every other item.
+
+MODES (Gameplay Options > Out of Stock > Vendor Resources)
+• Normal (0% XP): resources in stock as in the base game, at the higher prices.
+• Scarce (+1% XP, default): few resources in stock, and only a few units of each.
+• None (+2% XP): vendors sell no resources.
+
+PRICES
+In every mode, resources cost twice as much and vendors pay twice as much for yours. The clinic's supply job also pays double, as it goes by the value of what it asks for.
+
+LOCAL RESOURCES
+In Scarce mode, where you shop matters. On a planet, vendors stock its own minerals, gases and liquids more often, above all in settlements and outposts. The Trade Authority, ships and stations are not affected.
+
+CHANCE OF EACH RESOURCE TO BE IN STOCK (Scarce mode)
+Common 48%, uncommon 25%, rare 12%, exotic 5%, unique 2%.
+
+GOOD TO KNOW
+• Vendors change their stock the next time they restock (48 hours UT, as in the base game). Traders in settlements you have already visited keep the stock they had.
+• Quark-Degenerate Tissues, which cannot be produced, stay in stock at hunters in settlements in every mode.
+• English, Spanish, French, German and Italian. Item names stay in the language of your game.
+
+COMPATIBILITY
+Load it after other Creations that change vendor stock. If two change the same resource or vendor list, the last one loaded wins. Shattered Space vendors are covered.
+
+Uninstall: remove the Creation. Vendors go back to normal the next time they restock.

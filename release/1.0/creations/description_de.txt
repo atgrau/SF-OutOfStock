@@ -1,0 +1,29 @@
+Wenn du es brauchst, geh und finde es.
+
+Händler führen selten Ressourcen und handeln sie zum doppelten Preis. Erkunde, baue ab und errichte Außenposten, um zu bekommen, was du brauchst.
+
+„Ressourcen“ sind Rohstoffe und hergestellte Komponenten. Die Beute in der Welt ändert sich nicht, ebenso wenig Bestand und Preise von Nahrung, Munition, Waffen und allen anderen Gegenständen.
+
+MODI (Gameplay-Optionen > Out of Stock > Ressourcen bei Händlern)
+• Normal (0 % EP): Ressourcenbestand wie im Grundspiel, zu höheren Preisen.
+• Knapp (+1 % EP, Standard): wenige Ressourcen im Angebot, und jeweils nur ein paar Einheiten.
+• Keine (+2 % EP): Händler verkaufen keine Ressourcen.
+
+PREISE
+In jedem Modus kosten Ressourcen doppelt so viel, und Händler zahlen doppelt so viel für deine. Auch der Versorgungsauftrag der Klinik zahlt das Doppelte, da er sich nach dem Wert des Verlangten richtet.
+
+LOKALE RESSOURCEN
+Im Modus Knapp kommt es darauf an, wo du einkaufst. Auf einem Planeten führen Händler dessen eigene Mineralien, Gase und Flüssigkeiten häufiger, vor allem in Siedlungen und Außenposten. Die Handelsaufsicht, Schiffe und Stationen sind nicht betroffen.
+
+CHANCE, DASS EINE RESSOURCE VORRÄTIG IST (Modus Knapp)
+Gewöhnlich 48 %, ungewöhnlich 25 %, selten 12 %, exotisch 5 %, einzigartig 2 %.
+
+GUT ZU WISSEN
+• Händler ändern ihren Bestand beim nächsten Auffüllen (48 Stunden UT, wie im Grundspiel). Händler in Siedlungen, die du schon besucht hast, behalten ihren bisherigen Bestand.
+• „Entartetes Quarks-Gewebe“, das sich nicht herstellen lässt, bleibt in jedem Modus bei Jägern in Siedlungen erhältlich.
+• Deutsch, Englisch, Spanisch, Französisch und Italienisch. Gegenstandsnamen bleiben in der Sprache deines Spiels.
+
+KOMPATIBILITÄT
+Nach anderen Creations laden, die den Bestand der Händler ändern. Ändern zwei dieselbe Ressource oder Händlerliste, gilt die zuletzt geladene. Händler aus Shattered Space sind berücksichtigt.
+
+Deinstallation: Entferne die Creation. Beim nächsten Auffüllen ist bei den Händlern alles wieder normal.

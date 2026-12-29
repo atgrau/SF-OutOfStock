@@ -1,0 +1,29 @@
+Si vous en avez besoin, allez le chercher.
+
+Les marchands ont rarement des ressources en stock, et les échangent au double du prix. Explorez, minez et construisez des avant-postes pour obtenir ce qu'il vous faut.
+
+Les « ressources » sont les ressources brutes et les composants manufacturés. Le butin du monde ne change pas, ni le stock et les prix de la nourriture, des munitions, des armes et de tous les autres objets.
+
+MODES (options de jeu > Out of Stock > Ressources des marchands)
+• Normal (0 % d'EXP) : ressources en stock comme dans le jeu de base, à des prix plus élevés.
+• Rares (+1 % d'EXP, par défaut) : peu de ressources en stock, et seulement quelques unités de chacune.
+• Aucune (+2 % d'EXP) : les marchands ne vendent pas de ressources.
+
+PRIX
+Dans tous les modes, les ressources coûtent deux fois plus cher et les marchands paient les vôtres deux fois plus. La mission de ravitaillement de la clinique paie aussi le double, car elle dépend de la valeur de ce qu'elle demande.
+
+RESSOURCES LOCALES
+En mode Rares, l'endroit où vous achetez compte. Sur une planète, les marchands ont plus souvent ses propres minéraux, gaz et liquides, surtout dans les colonies et les avant-postes. L'Autorité commerciale, les vaisseaux et les stations ne sont pas concernés.
+
+PROBABILITÉ QUE CHAQUE RESSOURCE SOIT EN STOCK (mode Rares)
+Commune 48 %, peu commune 25 %, rare 12 %, exotique 5 %, unique 2 %.
+
+BON À SAVOIR
+• Les marchands changent leur stock à leur prochain réapprovisionnement (48 heures TU, comme dans le jeu de base). Ceux des colonies que vous avez déjà visitées gardent le stock qu'ils avaient.
+• La « Viande quarks dégradés », impossible à produire, reste en vente chez les chasseurs des colonies dans tous les modes.
+• Français, anglais, espagnol, allemand et italien. Les noms des objets restent dans la langue de votre jeu.
+
+COMPATIBILITÉ
+À charger après les autres Creations qui modifient le stock des marchands. Si deux modifient la même ressource ou la même liste, la dernière chargée l'emporte. Les marchands de Shattered Space sont pris en compte.
+
+Désinstallation : retirez la Creation. Les marchands reviennent à la normale à leur prochain réapprovisionnement.
