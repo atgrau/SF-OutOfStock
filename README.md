@@ -2,7 +2,7 @@
 
 ![Out of Stock 1.0](images/title_1.0.png)
 
-**[Website](https://atgrau.github.io/SF-OutOfStock/)** · **[Download 1.0](https://github.com/atgrau/SF-OutOfStock/releases/tag/v1.0)**
+**[Website](https://atgrau.github.io/SF-OutOfStock/)** · **[Nexus Mods](https://www.nexusmods.com/starfield/mods/19307)** · **[Download 1.0](https://github.com/atgrau/SF-OutOfStock/releases/tag/v1.0)**
 
 Vendors rarely stock resources, and trade them at twice the price. Explore, mine and build outposts to get what you need.
 
