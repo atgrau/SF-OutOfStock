@@ -1,8 +1,0 @@
-First release on Creations.
-
-- Vendors rarely stock resources and manufactured components, at twice the price.
-- Three modes in Gameplay Options: Normal, Scarce and None.
-- In Scarce mode, vendors on a planet stock its own resources more often.
-- English, Spanish, French, German and Italian.
-
-Do not install it together with the Nexus version.

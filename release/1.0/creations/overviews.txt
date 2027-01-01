@@ -1,5 +1,0 @@
-EN: Vendors rarely stock resources, and trade them at twice the price. Explore, mine and build outposts to get what you need. Three modes: Normal, Scarce and None.
-ES: Los vendedores rara vez tienen recursos, y cuestan el doble. Explora, extrae y construye puestos para conseguir lo que necesitas. Tres modos: Normal, Escasos y Ninguno.
-FR: Les marchands ont rarement des ressources, et à prix double. Explorez, minez et bâtissez des avant-postes. Trois modes : Normal, Rares et Aucune.
-DE: Händler führen selten Ressourcen, und das zum doppelten Preis. Erkunde, baue ab und errichte Außenposten. Drei Modi: Normal, Knapp und Keine.
-IT: I venditori hanno di rado risorse, e a prezzo doppio. Esplora, estrai e costruisci avamposti per ottenere ciò che ti serve. Tre modalità: Normale, Scarse e Nessuna.

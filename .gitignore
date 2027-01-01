@@ -10,3 +10,7 @@ release/*/nexus/
 # OS
 Thumbs.db
 desktop.ini
+
+# Texts and images for Creations
+release/*/creations/
+images/creations/
